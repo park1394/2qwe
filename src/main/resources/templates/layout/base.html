@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-100"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Busan Library Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <style>
+        body { padding-top: 56px; } /* 상단 고정 바 때문에 추가 */
+        .sidebar { min-height: calc(100vh - 56px); background-color: #f8f9fa; border-right: 1px solid #dee2e6; }
+        .sidebar .nav-link { color: #333; border-bottom: 1px solid #eee; padding: 15px; }
+        .sidebar .nav-link:hover { background-color: #e9ecef; }
+        .sidebar .nav-link.active { background-color: #0d6efd !important; color: white !important; }
+        .main-content { padding: 30px; }
+        footer { background-color: #f8f9fa; border-top: 1px solid #dee2e6; }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" th:href="@{/notice/list}">BUSAN LIBRARY</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light btn-sm me-2">로그인</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-primary btn-sm">회원가입</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+            <div class="position-sticky pt-3">
+                <h5 class="px-3 pb-2 border-bottom fw-bold text-secondary">참여마당</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/notice/list}">공지사항</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/inquiry/list}">질문과답변</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">자유게시판</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+            <div layout:fragment="content">
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer class="footer mt-auto py-3 text-center">
+    <div class="container">
+        <span class="text-muted">© 2026 Busan Library Project. All rights reserved.</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/script.js}"></script>
+<th:block layout:fragment="script"></th:block>
+
+</body>
+</html>

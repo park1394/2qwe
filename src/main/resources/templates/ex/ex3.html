@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+
+<body>
+<div layout:fragment="content">
+    <div>
+        <h1>ex3.html에서 작업한 화면입니다.</h1>
+        <p>나머지 영역(헤더, 푸터 등)은 base.html의 구성을 따릅니다.</p>
+    </div>
+</div>
+
+<script layout:fragment="script" th:inline="javascript">
+    const arr = [[${strList}]]
+    console.log("arr : ", arr)
+</script>
+</body>
+</html>

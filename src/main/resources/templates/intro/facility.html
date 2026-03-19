@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+
+<body>
+<div layout:fragment="content">
+    <div class="row mt-3">
+        <div class="col">
+            <div class="card">
+                <div class="card-header fw-bold">
+                    도서관 소개 > 시설 안내
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <div class="list-group-item list-group-item-action py-3">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1 fw-bold text-primary">3F - 종합자료실</h5>
+                            </div>
+                            <p class="mb-1 text-muted">인문, 사회, 자연과학 등 일반 도서 열람 및 대출</p>
+                        </div>
+                        <div class="list-group-item list-group-item-action py-3">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1 fw-bold text-primary">2F - 어린이자료실 / 유아실</h5>
+                            </div>
+                            <p class="mb-1 text-muted">아동 도서, 그림책 및 어린이를 위한 문화 프로그램 운영</p>
+                        </div>
+                        <div class="list-group-item list-group-item-action py-3">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1 fw-bold text-primary">1F - 사무실 / 시청각실</h5>
+                            </div>
+                            <p class="mb-1 text-muted">도서관 운영 사무실 및 각종 강연, 영화 상영 공간</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

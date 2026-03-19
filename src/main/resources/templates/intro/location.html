@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+
+<body>
+<div layout:fragment="content">
+    <div class="row mt-3">
+        <div class="col">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white fw-bold">도서관 소개 > 오시는 길</div>
+                <div class="card-body">
+                    <div class="alert alert-info border-0 py-4">
+                        <h5 class="fw-bold">📍 주소 안내</h5>
+                        <p class="mb-0 fs-5">부산광역시 부산진구 중앙대로 702번길 (부산IT교육센터)</p>
+                    </div>
+
+                    <h5 class="fw-bold mt-4 mb-3">🚌 대중교통 이용 안내</h5>
+                    <div class="list-group list-group-flush border-top">
+                        <div class="list-group-item d-flex py-3">
+                            <span class="badge bg-primary me-3" style="width: 60px;">버스</span>
+                            <span>서면역/서면교차로 정류장 하차 (10, 20, 31, 77번 등)</span>
+                        </div>
+                        <div class="list-group-item d-flex py-3">
+                            <span class="badge bg-success me-3" style="width: 60px;">지하철</span>
+                            <span>1, 2호선 서면역 하차 -> 2번 출구에서 도보 약 5분</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

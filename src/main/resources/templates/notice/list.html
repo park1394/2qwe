@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base.html}">
+
+<div layout:fragment="content">
+    <div class="row mt-3">
+        <div class="col">
+            <div class="border-bottom pb-3 mb-4">
+                <h2 class="fw-bold">공지사항 리스트</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">홈</a></li>
+                        <li class="breadcrumb-item">참여마당</li>
+                        <li class="breadcrumb-item active">공지사항</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted">총 <span class="text-primary fw-bold" th:text="${responseDTO.total}">0</span>건의 게시물이 있습니다.</p>
+
+                    <table class="table table-hover mt-3">
+                        <thead class="table-light border-top-2">
+                        <tr class="text-center">
+                            <th scope="col" style="width: 80px;">번호</th>
+                            <th scope="col">제목</th>
+                            <th scope="col" style="width: 150px;">작성자</th>
+                            <th scope="col" style="width: 150px;">작성일</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="dto:${responseDTO.dtoList}" class="text-center">
+                            <th scope="row">[[${dto.nno}]]</th>
+                            <td class="text-start">
+                                <span class="badge bg-danger me-1" th:if="${dto.nno % 5 == 0}">공지</span>
+                                <a th:href="|@{/notice/read(nno=${dto.nno})}&${pageRequestDTO.link}|"
+                                   class="text-decoration-none text-dark fw-bold">
+                                    [[${dto.title}]]
+                                </a>
+                            </td>
+                            <td>[[${dto.writer}]]</td>
+                            <td th:text="${#temporals.format(dto.regDate, 'yyyy-MM-dd')}">2026-03-17</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a th:href="@{/notice/register}" class="btn btn-primary px-4">글쓰기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="script">
+    <script th:inline="javascript">
+        // 결과 알림창 (등록, 수정, 삭제 후 메시지)
+        const result = [[${result}]]
+        if(result){
+            alert(result)
+        }
+    </script>
+</th:block>
+</html>
